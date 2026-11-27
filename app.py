@@ -66,7 +66,7 @@ def run_rug(user_input, memory):          # 이름은 그대로, 안에서는 �
 
 
 ##### --- 1. 화면 꾸미기 (이미지 · 색 · 글꼴) --- #####
-UI_DIR = Path(__file__).parent / "assets" / "ui"            # [배포용] 저장소 안 폴더
+UI_DIR = Path(__file__).parent / "upload" / "assets" / "ui"            # [배포용] 저장소 안 폴더
 
 @st.cache_data
 def load_ui_image(name):                  # 이미지를 HTML에 넣을 수 있는 글자(base64)로
@@ -80,7 +80,7 @@ BOT_B64 = load_ui_image("rug_bot.png")
 BOT_AVATAR = str(UI_DIR / "rug_bot.png") if BOT_B64 else "🤖"
 
 # 상품 이미지 가져오는 함수
-PRODUCT_IMG_DIR = Path(__file__).parent / "assets" / "products"   # [배포용] 저장소 안 폴더
+PRODUCT_IMG_DIR = Path(__file__).parent / "upload" / "assets" / "products"   # [배포용] 저장소 안 폴더
 
 @st.cache_data
 def load_product_image(name):            # 파일 이름 → HTML에 넣을 수 있는 글자(base64)
