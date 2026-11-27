@@ -53,9 +53,9 @@ def run_rug(user_input, memory):          # 이름은 그대로, 안에서는 �
                           timeout=300)
         r.raise_for_status()
         data = r.json()
-    except Exception:
+    except Exception as e:
         return {"trace": [], "outputs": [{"kind": "text", "content":
-                "⚠️ 지금 AI 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요."}]}
+                f"⚠️ 지금 AI 서버에 연결할 수 없어요. 잠시 후 다시 시도해 주세요.\n\n`{API_URL}` / `{e}`"}]}
 
     outputs = [{k: to_df(v) for k, v in out.items()} for out in data.get("outputs", [])]
     return {**data.get("memory", {}), "trace": data.get("trace", []), "outputs": outputs}
