@@ -46,9 +46,13 @@ def run_rug(user_input, memory):          # 이름은 그대로, 안에서는 �
         image.save(buf, format="JPEG")
         image_b64 = base64.b64encode(buf.getvalue()).decode()
 
+    payload = {"message": user_input, "memory": memory}
+    if image_b64:                          # 사진이 있을 때만 보내기
+        payload["image_b64"] = image_b64
+
     try:
         r = requests.post(f"{API_URL}/chat",
-                          json={"message": user_input, "memory": memory, "image_b64": image_b64},
+                          json=payload,
                           headers={"X-API-Key": API_KEY, "ngrok-skip-browser-warning": "1"},
                           timeout=300)
         r.raise_for_status()
