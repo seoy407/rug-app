@@ -1,7 +1,6 @@
 # 🌿 RuG – 화장품 알레르기 예방 가이드
 
 > OCR · RAG · LLM 슈퍼바이저형 멀티 에이전트 성분 상담 챗봇
-> KT 클라우드 [생성형 AI] 4기 6팀
 
 - **서비스 주소** : https://rug-app-ljjqeo88mqmbserhyjb7ku.streamlit.app/
 - **AI 서버** : Google Colab (GPU) – Colab 서버가 켜져 있을 때만 답변이 나옵니다
